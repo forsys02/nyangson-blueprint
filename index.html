@@ -36,12 +36,12 @@
     <ol>
       <li>복사한 문구를 자기 Muse에게 붙여넣어요.</li>
       <li>Muse가 소스·권한·해시를 검토해 설명하고, 핵심 설치 계획을 한 번에 승인받아요.</li>
-      <li>관제 공간이 생기면 그 안에서 모바일 APK와 PC exe를 비밀번호 정해서 받아요.</li>
+      <li>관제 공간이 생기면 그 안에서 모바일 APK와 PC exe를 키·토큰 심어진 상태로 받아요.</li>
       <li>설치 확인·접근성 켜기는 본인이 직접 눌러요. 구매·결제·비밀번호 구간은 자동화하지 않아요.</li>
     </ol>
   </div>
 
-  <p class="ver">APK 0.11.38 · 릴레이 0.10.88 · 공간 안내 0.10.79 · 냥손PC 0.4.3 · 프로토콜 1.0<br>
+  <p class="ver">APK 0.11.x · 릴레이 0.10.x · 공간 안내 0.10.x · 냥손PC 0.4.x · 프로토콜 1.0<br>
   설계도: <a href="blueprint.md">blueprint.md</a> ·
   원본 소스: <a href="https://github.com/forsys02/jarvis-phone">github.com/forsys02/jarvis-phone</a></p>
 </main>
@@ -49,7 +49,7 @@
 const text = `냥손 자비스를 설치해줘. 배포 설계도는 https://forsys02.github.io/nyangson-blueprint/ 이고, 원본 소스는 https://github.com/forsys02/jarvis-phone 이야.
 먼저 설계도(blueprint.md)와 원본 소스, 앱 권한, 공식 파일 해시를 확인해서 설명과 실제 코드가 맞는지, 접근성 권한의 위험이 뭔지 나에게 먼저 설명해줘. 맞지 않거나 확인할 수 없으면 진행하지 말고 멈춰줘.
 안전검사는 처음 한 번만 하고, 통과하면 핵심 설치(릴레이 + 관제 공간) 계획을 한 번에 묶어 승인받아줘. 선택 항목은 분리해서 각각 승인받아줘.
-릴레이는 내 Muse VM에 설치하고, 관제 공간을 만들어줘. 공간 안에서 냥손mobile(APK)과 냥손PC(exe)를 비밀번호 정해서 내려받을 수 있게 해줘. 모바일은 모델+비밀번호 바인딩, PC는 테일스케일 기본에 LAN은 내가 명시로 켤 때만 허용해줘.
+릴레이는 내 Muse VM에 설치하고, 관제 공간을 만들어줘. 공간 안에서 냥손mobile(APK)과 냥손PC(exe)를 키·토큰 심어진 상태로 내려받을 수 있게 해줘. 모바일·PC 모두 출발지 서명+토큰 바인딩, PC는 다이렉트 HTTPS(8989) 1순위에 릴레이·테일넷 폴백, LAN은 내가 명시로 켤 때만 허용해줘.
 설치 확인·접근성 켜기는 내가 직접 누를게. 구매·결제·삭제·송금·비밀번호·인증번호 입력은 절대 자동으로 하지 마. 토큰·비밀번호 원문은 채팅으로 주고받지 마.
 연결되면 첫 작업으로 화면 읽기를 보내고 결과를 요약해줘.`;
 document.getElementById('copy').addEventListener('click', async () => {
